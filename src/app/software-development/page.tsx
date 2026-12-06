@@ -31,7 +31,7 @@ const groups: Group[] = [
       },
       {
         term: "Define una estrategia de ramas y revisión de código",
-        rest: ": nada llega a la rama principal sin pasar por una revisión.",
+        rest: ": nada llega a la rama principal sin pasar por una revisión, y las ramas se borran automáticamente al fusionar el PR.",
       },
       {
         term: "Contenedores con Docker",
@@ -462,7 +462,7 @@ const groups: Group[] = [
       },
       {
         term: "Mantén un inventario de dependencias y automatiza sus actualizaciones",
-        rest: ": un SBOM registra qué versiones exactas llegan a producción, y herramientas como Dependabot o Renovate mantienen las actualizaciones pequeñas y frecuentes en lugar de saltos de varias versiones.",
+        rest: ": un SBOM registra qué versiones exactas llegan a producción, y herramientas como Dependabot o Renovate mantienen las actualizaciones pequeñas y frecuentes en lugar de saltos de varias versiones. Las de parche y menores pueden fusionarse automáticamente cuando el CI está en verde.",
       },
       {
         term: "Escanea el código y las imágenes de contenedor en el pipeline",
