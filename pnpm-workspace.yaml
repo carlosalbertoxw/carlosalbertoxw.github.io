@@ -42,7 +42,14 @@ overrides:
   # mayor que typescript-estree todavía no pide: se fuerza porque `pnpm lint`
   # funciona igual con ella. Si una versión de typescript-eslint deja de
   # funcionar con la 11, se quita y el aviso se documenta como aceptado.
-  minimatch@10: ^11.0.1
+  # Dentro de la 11 hubo más fallos: compilación en tiempo cuadrático con comodines
+  # largos (GHSA-cf2h-pxjq-68xw, corregido en 11.0.7) y otros dos DoS de severidad
+  # moderada (GHSA-c859-jr93-m5j4 y GHSA-hqmv-qgp3-jx75), corregidos en 11.0.8.
+  minimatch@10: ^11.0.8
+  # cross-spawn llega vía eslint. Hasta 7.1.0 permite inyectar comandos y
+  # argumentos en Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh) y hasta 7.1.1
+  # sigue habiendo una variante (GHSA-w3gc-668g-rf8f). Corregido en 7.1.1.
+  cross-spawn@7: ^7.1.1
 
 # Avisos que `pnpm audit` ignora a propósito. Cada uno lleva el motivo y la
 # condición para quitarlo; si no se cumple el motivo, el aviso se corrige.
