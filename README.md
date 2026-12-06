@@ -38,7 +38,7 @@ src/
 │   ├── globals.css                     # Import de Tailwind y fuentes del tema
 │   ├── og.png/route.tsx                # Imagen Open Graph generada en el build (out/og.png)
 │   ├── sitemap.ts                      # sitemap.xml con las rutas publicadas
-│   ├── robots.ts                       # robots.txt: política de bots (permite todo) y sitemap
+│   ├── robots.ts                       # robots.txt: política de bots (permite todo) y sitemaps, el de este sitio y los de los proyectos del dominio
 │   ├── software-development/page.tsx   # Secciones temáticas…
 │   ├── entrepreneurship-finance/page.tsx
 │   ├── git/page.tsx

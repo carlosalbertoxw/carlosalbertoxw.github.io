@@ -10,9 +10,15 @@ export const dynamic = "force-static";
 // Cloudflare no reescribe robots.txt ni bloquea bots de IA (ver docs/cloudflare.md),
 // y check-headers.sh comprueba cada semana que el robots.txt publicado sea este.
 
+// Los repositorios de proyecto que GitHub Pages sirve bajo el dominio
+// (carlosalbertoxw.com/<repo>/) generan su propio sitemap, pero los bots solo leen
+// el robots.txt de la raíz, que es este. Sin la línea de cada proyecto, sus páginas
+// solo se encuentran siguiendo enlaces.
+const projectSitemaps = ["/cotejo-file-comparison/sitemap-index.xml"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: [`${siteUrl}/sitemap.xml`, ...projectSitemaps.map((path) => `${siteUrl}${path}`)],
   };
 }
