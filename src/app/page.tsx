@@ -1,6 +1,41 @@
+import type { Metadata } from "next";
 import { Fragment } from "react";
 import ExternalLink from "@/components/ExternalLink";
-import { tagline } from "@/site";
+import { jobTitle, profiles, siteUrl, tagline } from "@/site";
+
+// Título absoluto: la plantilla del layout ("%s | Carlos Alberto") lo pondría al revés
+export const metadata: Metadata = {
+  title: { absolute: `Carlos Alberto | ${jobTitle}` },
+  description:
+    "Proyectos propios como Cotejo y Ollin, y guías prácticas de desarrollo de software, Git, Docker, blockchain, emprendimiento y finanzas.",
+};
+
+// Datos estructurados (schema.org) del sitio y de su autor, para buscadores y
+// asistentes. Es un bloque de datos, no un script: el navegador no lo ejecuta y la
+// CSP no lo bloquea. Al serializarlo se escapa "<" para que ningún texto pueda
+// cerrar la etiqueta <script>.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: "Carlos Alberto",
+      description: tagline,
+      inLanguage: "es-MX",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Carlos Alberto",
+      url: `${siteUrl}/`,
+      jobTitle,
+      sameAs: profiles.map((profile) => profile.url),
+    },
+  ],
+};
 
 // Proyectos de la portada: agregar uno es sumarlo a este arreglo
 const projects = [
@@ -62,6 +97,10 @@ const projects = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Hero Section */}
       <section className="bg-slate-900 text-white py-24 px-4">
         <div className="max-w-6xl mx-auto text-center">

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Comprueba que el sitio publicado responda con las cabeceras de seguridad que se
-# configuran en Cloudflare. Este archivo es la referencia de sus valores exactos:
-# si se cambian a propósito en Cloudflare, se cambian aquí en el mismo momento
-# (ver docs/cloudflare.md). Escribe un reporte en Markdown en la salida estándar y
-# termina con error si algo no coincide.
+# configuran en Cloudflare, y que Cloudflare no altere el robots.txt del
+# repositorio. Este archivo es la referencia de los valores exactos de las
+# cabeceras: si se cambian a propósito en Cloudflare, se cambian aquí en el mismo
+# momento (ver docs/cloudflare.md). Escribe un reporte en Markdown en la salida
+# estándar y termina con error si algo no coincide.
 # Uso: bash .github/scripts/check-headers.sh [url]
 
 set -u
@@ -56,6 +57,21 @@ else
   failures=$((failures + 1))
 fi
 echo "| Redirección HTTP | \`301 → https://$HOST/\` | \`${status:-?} → ${location:-?}\` | $mark |"
+
+# robots.txt debe ser el que genera src/app/robots.ts: la política de bots vive en el
+# repositorio, así que no debe haber reglas Disallow ni un bloque añadido por el
+# robots.txt gestionado de Cloudflare (Content-Signal, "Cloudflare Managed")
+robots=$(curl -sS --max-time 30 "https://$HOST/robots.txt" 2>/dev/null | tr -d '\r')
+added=$(printf '%s\n' "$robots" | grep -ciE '^(disallow|content-signal):|cloudflare managed')
+if [ "$added" -eq 0 ] && printf '%s\n' "$robots" | grep -qx "Sitemap: https://$HOST/sitemap.xml"; then
+  mark="✅"
+  received="el del repositorio"
+else
+  mark="❌"
+  failures=$((failures + 1))
+  received="$added línea(s) ajenas al repositorio o sin la línea Sitemap"
+fi
+echo "| \`robots.txt\` | el de \`src/app/robots.ts\`, sin reglas añadidas | $received | $mark |"
 
 echo
 if [ "$failures" -gt 0 ]; then

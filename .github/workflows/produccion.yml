@@ -1,6 +1,6 @@
 # Revisa una vez por semana el sitio publicado, no el código: que las cabeceras de
-# seguridad que pone Cloudflare sigan como deben (no viven en este repositorio) y
-# que Lighthouse no baje de las metas. Va aparte del despliegue para no bloquear
+# seguridad que pone Cloudflare sigan como deben (no viven en este repositorio), que
+# Cloudflare no altere el robots.txt y que Lighthouse no baje de las metas. Va aparte del despliegue para no bloquear
 # publicaciones: si algo falla, el job queda en rojo y abre (o actualiza) un issue.
 name: Revisar el sitio publicado
 
@@ -44,7 +44,7 @@ jobs:
         if: failure() && steps.headers.outcome == 'failure'
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
-          title: Cabeceras de seguridad distintas a las esperadas
+          title: Cabeceras de seguridad o robots.txt distintos a lo esperado
           content-filepath: ./headers.md
           issue-number: ${{ steps.issue.outputs.number }}
           labels: cabeceras

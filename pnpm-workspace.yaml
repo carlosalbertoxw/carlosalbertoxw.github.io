@@ -43,20 +43,13 @@ overrides:
   # funciona igual con ella. Si una versión de typescript-eslint deja de
   # funcionar con la 11, se quita y el aviso se documenta como aceptado.
   # Dentro de la 11 hubo más fallos: compilación en tiempo cuadrático con comodines
-  # largos (GHSA-cf2h-pxjq-68xw, corregido en 11.0.7) y otros dos DoS de severidad
-  # moderada (GHSA-c859-jr93-m5j4 y GHSA-hqmv-qgp3-jx75), corregidos en 11.0.8.
+  # largos (GHSA-cf2h-pxjq-68xw, corregido en 11.0.7), una caché global de patrones
+  # que agota la memoria (GHSA-hqmv-qgp3-jx75) y un minimatch.escape() cuya salida
+  # no coincide exactamente con el texto escapado (GHSA-c859-jr93-m5j4), estos dos
+  # corregidos en 11.0.8.
   minimatch@10: ^11.0.8
-  # cross-spawn llega vía eslint. Hasta 7.1.0 permite inyectar comandos y
-  # argumentos en Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh) y hasta 7.1.1
-  # sigue habiendo una variante (GHSA-w3gc-668g-rf8f). Corregido en 7.1.1.
+  # cross-spawn llega vía eslint. Antes de 7.1.0 permite inyectar comandos y
+  # argumentos en Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), y la 7.1.0
+  # todavía permite inyectar comandos cuando el comando no es un nombre de programa
+  # o una ruta simples (GHSA-w3gc-668g-rf8f). Corregido en 7.1.1.
   cross-spawn@7: ^7.1.1
-
-# Avisos que `pnpm audit` ignora a propósito. Cada uno lleva el motivo y la
-# condición para quitarlo; si no se cumple el motivo, el aviso se corrige.
-auditConfig:
-  ignoreGhsas:
-    # braces 3.0.3 (vía @next/eslint-plugin-next > fast-glob > micromatch): DoS por
-    # agotamiento de pila con patrones muy anidados. Todavía no hay versión
-    # parchada. Solo corre en ESLint, sobre los patrones de este repositorio, sin
-    # ninguna entrada externa. Quitarlo en cuanto se publique el parche.
-    - GHSA-vfj7-8cjw-p6xm
