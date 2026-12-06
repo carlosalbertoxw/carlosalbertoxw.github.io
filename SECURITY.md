@@ -25,7 +25,9 @@ Los sitios enlazados (blog, redes sociales, proyectos) están fuera de este alca
   - *Dependencias del build:* lockfile congelado, `pnpm audit` en CI, Dependabot con 7 días de espera para versiones nuevas y overrides documentados.
   - *Workflows:* Actions fijadas por SHA, permisos mínimos por job, token sin persistir y zizmor en cada PR.
   - *Cambios en `main`:* PR obligatorio con el check `build` en verde.
-  - *Configuración de Cloudflare* (cabeceras, TLS): revisión semanal con [check-headers.sh](.github/scripts/check-headers.sh).
+  - *Toma del dominio en GitHub Pages:* si este sitio de Pages se desactivara (por ejemplo, al volver privado el repositorio), otra cuenta podría configurar el dominio en su propio repositorio. Lo impide la verificación del dominio en la cuenta de GitHub (ver [docs/cloudflare.md](docs/cloudflare.md)).
+  - *Suplantación de correo con el dominio:* el dominio no envía correo y lo declara con SPF `-all`, DMARC `p=reject` y MX nulo, así que los servidores de correo rechazan los mensajes que dicen venir de él.
+  - *Configuración de Cloudflare* (cabeceras, TLS, robots.txt): revisión semanal con [check-headers.sh](.github/scripts/check-headers.sh).
   - *Tramo de Cloudflare a GitHub Pages:* cifrado sin validar el certificado, como riesgo aceptado (ver [docs/cloudflare.md](docs/cloudflare.md)).
 
 Este modelo se revisa cuando el sitio gana una pieza nueva: un formulario, un servicio de terceros o un proveedor de hosting distinto.

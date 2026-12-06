@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { profiles } from "../src/site";
 
 // Rutas publicadas que otros sitios enlazan. Son un contrato: GitHub Pages no permite
 // redirecciones, así que quitar o renombrar una exige antes una Redirect Rule en
@@ -31,6 +32,33 @@ for (const route of stableRoutes) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
   });
 }
+
+// Regresión: la portada heredaba el título y la descripción genéricos del layout
+test("cada ruta tiene un título y una descripción propios", async ({ page }) => {
+  const layoutDescription = "Portafolio personal y profesional de Carlos Alberto";
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const route of stableRoutes) {
+    await page.goto(route);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect(description, route).toBeTruthy();
+    expect(description, route).not.toBe(layoutDescription);
+    titles.add(await page.title());
+    descriptions.add(description!);
+  }
+  expect(titles.size).toBe(stableRoutes.length);
+  expect(descriptions.size).toBe(stableRoutes.length);
+});
+
+test("la portada declara al autor y sus perfiles con JSON-LD", async ({ page }) => {
+  await page.goto("/");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(blocks).toHaveLength(1);
+  const graph: { "@type": string; sameAs?: string[] }[] = JSON.parse(blocks[0])["@graph"];
+  expect(graph.map((node) => node["@type"]).sort()).toEqual(["Person", "WebSite"]);
+  const person = graph.find((node) => node["@type"] === "Person");
+  expect(person?.sameAs).toEqual(profiles.map((profile) => profile.url));
+});
 
 // Regresión: la imagen se exportaba sin extensión y GitHub Pages la servía como
 // application/octet-stream; con .png la sirve como image/png
