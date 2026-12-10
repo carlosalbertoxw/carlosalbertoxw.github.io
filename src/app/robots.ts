@@ -14,7 +14,11 @@ export const dynamic = "force-static";
 // (carlosalbertoxw.com/<repo>/) generan su propio sitemap, pero los bots solo leen
 // el robots.txt de la raíz, que es este. Sin la línea de cada proyecto, sus páginas
 // solo se encuentran siguiendo enlaces.
-const projectSitemaps = ["/cotejo-file-comparison/sitemap-index.xml"];
+const projectSitemaps = [
+  "/cotejo-file-comparison/sitemap-index.xml",
+  "/ollin-finanzas/sitemap.xml",
+  "/ollin-actividades/sitemap.xml",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {

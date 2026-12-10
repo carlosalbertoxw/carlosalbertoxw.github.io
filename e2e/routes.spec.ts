@@ -87,4 +87,6 @@ test("robots.txt permite el rastreo y apunta al sitemap", async ({ request }) =>
   expect(body).toContain("Allow: /");
   expect(body).toContain("Sitemap: https://carlosalbertoxw.com/sitemap.xml");
   expect(body).toContain("Sitemap: https://carlosalbertoxw.com/cotejo-file-comparison/sitemap-index.xml");
+  expect(body).toContain("Sitemap: https://carlosalbertoxw.com/ollin-finanzas/sitemap.xml");
+  expect(body).toContain("Sitemap: https://carlosalbertoxw.com/ollin-actividades/sitemap.xml");
 });
