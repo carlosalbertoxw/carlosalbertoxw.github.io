@@ -42,7 +42,7 @@ jobs:
 
       - name: Report header changes
         if: failure() && steps.headers.outcome == 'failure'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           title: Cabeceras de seguridad o robots.txt distintos a lo esperado
           content-filepath: ./headers.md
@@ -63,7 +63,7 @@ jobs:
       # Mide el sitio real, con Cloudflare delante, en tres corridas por página.
       # Las metas (90 en cada categoría) están en .github/lighthouserc.json.
       - name: Run Lighthouse
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
         with:
           urls: |
             https://carlosalbertoxw.com/
@@ -97,7 +97,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
 
       - name: Report Lighthouse results
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           title: Lighthouse por debajo de las metas
           content-filepath: ./lighthouse.md
