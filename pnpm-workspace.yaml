@@ -53,3 +53,8 @@ overrides:
   # todavía permite inyectar comandos cuando el comando no es un nombre de programa
   # o una ruta simples (GHSA-w3gc-668g-rf8f). Corregido en 7.1.1.
   cross-spawn@7: ^7.1.1
+  # semver 6.x llega vía @babel/core (de styled-jsx y de eslint-plugin-react-hooks) y
+  # vía los plugins import y react de ESLint, que piden ^6.3.1. Hasta 6.3.1, el
+  # análisis de rangos admite un ReDoS (GHSA-rfgr-cjwv-66j6); corregido en 6.3.2.
+  # La línea 7.x no hace falta forzarla: ya está en 7.8.6, la versión parchada.
+  semver@6: ^6.3.2
