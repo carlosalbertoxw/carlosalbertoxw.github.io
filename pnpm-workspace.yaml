@@ -46,8 +46,12 @@ overrides:
   # largos (GHSA-cf2h-pxjq-68xw, corregido en 11.0.7), una caché global de patrones
   # que agota la memoria (GHSA-hqmv-qgp3-jx75) y un minimatch.escape() cuya salida
   # no coincide exactamente con el texto escapado (GHSA-c859-jr93-m5j4), estos dos
-  # corregidos en 11.0.8.
-  minimatch@10: ^11.0.8
+  # corregidos en 11.0.8. Hasta 11.0.24, compilar ciertos patrones vuelve a costar un
+  # tiempo desproporcionado (DoS, GHSA-p9q2-3w37-w9wr); corregido en 11.0.25.
+  minimatch@10: ^11.0.25
+  # js-yaml llega vía eslint > @eslint/eslintrc. Hasta 4.3.2, un documento preparado
+  # consume recursos sin control (DoS, GHSA-2xrw-5p2q-h55j). Corregido en 4.3.3.
+  js-yaml@4: ^4.3.3
   # cross-spawn llega vía eslint. Antes de 7.1.0 permite inyectar comandos y
   # argumentos en Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), y la 7.1.0
   # todavía permite inyectar comandos cuando el comando no es un nombre de programa
