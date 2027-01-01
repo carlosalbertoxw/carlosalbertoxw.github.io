@@ -47,7 +47,8 @@ src/
 │   ├── links/page.tsx
 │   └── privacy/page.tsx                # Aviso de privacidad (enlazado desde el pie de página)
 └── components/
-    ├── Navbar.tsx                      # Único componente cliente
+    ├── Navbar.tsx                      # Menú de navegación (componente cliente)
+    ├── CurrentYear.tsx                 # Año del pie, leído en el navegador (componente cliente)
     ├── ChecklistPage.tsx               # Plantilla de las páginas de listado
     ├── TopicSheet.tsx                  # Plantilla de las guías por temas
     ├── ContactCta.tsx                  # Invitación a contactar al final de ambas plantillas
@@ -57,7 +58,7 @@ src/
 
 ### Componentes de servidor por defecto
 
-Casi todo son React Server Components (no llevan JavaScript al navegador). El único componente con `'use client'` es [Navbar.tsx](src/components/Navbar.tsx), porque necesita estado para el menú desplegable de "Recursos" y el menú móvil (que además se cierran solos al hacer scroll y con Escape). El desplegable se abre solo con clic, no con hover: abrirlo al pasar el mouse hacía que el clic siguiente lo cerrara; también se cierra con un clic fuera de él o cuando el foco sale de él con Tab. El menú móvil se despliega superpuesto bajo la barra (`absolute`), sin empujar el contenido: si lo empujara, a mitad de página el navegador compensaría el salto con un evento `scroll` y el menú se cerraría al instante. También se cierra al elegir un enlace, porque el Navbar vive en el layout y no se desmonta al navegar. Cerrado mide 0 de alto pero sigue en el DOM, así que lleva `inert` para que sus enlaces no reciban el foco con Tab.
+Casi todo son React Server Components (no llevan JavaScript al navegador). Solo dos llevan `'use client'`. [CurrentYear.tsx](src/components/CurrentYear.tsx) lee el año del pie en el navegador: calculado en el build se quedaría en el del último despliegue. Y [Navbar.tsx](src/components/Navbar.tsx), porque necesita estado para el menú desplegable de "Recursos" y el menú móvil (que además se cierran solos al hacer scroll y con Escape). El desplegable se abre solo con clic, no con hover: abrirlo al pasar el mouse hacía que el clic siguiente lo cerrara; también se cierra con un clic fuera de él o cuando el foco sale de él con Tab. El menú móvil se despliega superpuesto bajo la barra (`absolute`), sin empujar el contenido: si lo empujara, a mitad de página el navegador compensaría el salto con un evento `scroll` y el menú se cerraría al instante. También se cierra al elegir un enlace, porque el Navbar vive en el layout y no se desmonta al navegar. Cerrado mide 0 de alto pero sigue en el DOM, así que lleva `inert` para que sus enlaces no reciban el foco con Tab.
 
 ### Páginas de listado
 
