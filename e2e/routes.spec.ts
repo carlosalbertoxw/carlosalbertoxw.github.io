@@ -60,6 +60,13 @@ test("la portada declara al autor y sus perfiles con JSON-LD", async ({ page }) 
   expect(person?.sameAs).toEqual(profiles.map((profile) => profile.url));
 });
 
+// Regresión: el año se fijaba en el build y seguía en el anterior hasta el siguiente despliegue
+test("el pie muestra el año del navegador, no el del build", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2040-06-15T12:00:00"));
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("© 2040 Carlos Alberto");
+});
+
 // Regresión: la imagen se exportaba sin extensión y GitHub Pages la servía como
 // application/octet-stream; con .png la sirve como image/png
 test("la imagen Open Graph es un PNG con extensión", async ({ page, request }) => {
